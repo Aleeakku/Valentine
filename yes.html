@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Yes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgm" loop autoplay>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <img src="photo2.jpg" class="photo">
+    <h1>OMG....You Said YES Shuttumanii ❤️</h1>
+    <p>I Love You Forever Ponna 💕</p>
+    <p> Mwuahhhhhhh😘💋</p>
+
+    <div class="gallery">
+        <img src="yes1.jpg">
+        <img src="yes2.jpg">
+        <img src="yes3.jpg">
+        <img src="yes4.jpg">
+        <img src="yes5.jpg">
+        <img src="yes6.jpg">
+    </div>
+</div>
+<button onclick="openSecret()">Open Secret 🔐</button>
+<script>
+document.addEventListener("click", function(){
+    document.getElementById("bgm").play();
+});
+</script>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+for (let i = 0; i < 150; i++) {
+    confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 5 + 1,
+        color: `hsl(${Math.random() * 360}, 100%, 50%)`
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+    });
+    update();
+}
+
+function update() {
+    confetti.forEach(p => {
+        p.y += p.d;
+        if (p.y > canvas.height) {
+            p.y = 0;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+}
+
+setInterval(draw, 20);
+</script>
+<script>
+function openSecret(){
+    let pass = prompt("Enter our secret word ❤️");
+
+    if(pass === "1208"){
+        window.location.href = "secret.html";
+    } else {
+        alert("Wrong password 😢");
+    }
+}
+</script>
+</body>
+</html>

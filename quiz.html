@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Quiz ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="question"></h1>
+
+    <div id="answers"></div>
+
+    <p id="result"></p>
+</div>
+<canvas id="confetti"></canvas>
+<script>
+
+let questions = [
+{
+    q: "First one easy question; My baptism name? ❤️",
+    a: ["", "Mary", "Maria", "Mariyam"],
+    correct: 2
+},
+{
+    q: "My favorite song? 😍",
+    a: ["", "Swopnam kaanarundo ", "Neelakannulaa en veli pennodu", "kaduvaaye kiduva pidikunne"],
+    correct: 1
+},
+{
+    q: "What I like the most about you(Aakashii)? 💖",
+    a: ["", "Big thala", "Mola", "Your Kundi"],
+    correct: 3
+},
+{
+    q: "Whats my favourite thing to do? 😍",
+    a: ["", "Eating", "Sleeping", "Making fun of you"],
+    correct: 3
+},
+{
+    q: "Will you choose me every day? 💍",
+    a: ["", "Maybe", "Always & Forever", "Yes"],
+    correct: 2
+}
+];
+
+let current = 0;
+
+function loadQuestion(){
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("question").innerHTML = questions[current].q;
+
+    let answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    questions[current].a.forEach((answer, index) => {
+        let btn = document.createElement("button");
+        btn.innerHTML = answer;
+        btn.onclick = () => checkAnswer(index);
+        answersDiv.appendChild(btn);
+        answersDiv.appendChild(document.createElement("br"));
+    });
+}
+
+function checkAnswer(choice){
+    if(choice === questions[current].correct){
+        document.getElementById("result").innerHTML = "Correct 😍❤️";
+        current++;
+
+        if(current < questions.length){
+            setTimeout(loadQuestion, 800);
+        } else {
+    document.getElementById("question").innerHTML =
+        "You Passed The Love Quiz 🎉💖";
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("result").innerHTML =
+        "I Love You Forever ❤️ You Are My Everything 😘";
+
+    startConfetti();
+
+    let btn = document.createElement("button");
+btn.innerHTML = "";
+btn.onclick = function(){
+    window.location.href = "prize.html";
+};
+document.getElementById("answers").appendChild(btn);
+
+}
+    } else {
+        document.getElementById("result").innerHTML = "Wrong 😜 Try again!";
+    }
+}
+
+loadQuestion();
+
+</script>
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+function startConfetti(){
+    confetti = [];
+    for(let i=0;i<150;i++){
+        confetti.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height,
+            r: Math.random()*6+2,
+            d: Math.random()*5+1,
+            c:`hsl(${Math.random()*360},100%,50%)`
+        });
+    }
+
+    setInterval(()=>{
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        confetti.forEach(p=>{
+            ctx.beginPath();
+            ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+            ctx.fillStyle=p.c;
+            ctx.fill();
+            p.y+=p.d;
+            if(p.y>canvas.height){
+                p.y=0;
+            }
+        });
+    },20);
+}
+</script>
+</body>
+</html>
